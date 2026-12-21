@@ -22,6 +22,7 @@ My [Omarchy](https://omarchy.org) (Hyprland) setup. It has a floating "dynamic i
 | **Desktop widgets**: clock, calendar, sysmon, fetch, visualizer, music, quote | `config/rice-widgets/`, `local/bin/rice-widgets` |
 | **Terminal**: kitty (60% opacity), fish, starship | `config/kitty/`, `config/fish/`, `config/starship.toml` |
 | fastfetch and cava, recolored on every theme change | `config/fastfetch/`, `config/cava/`, `config/omarchy/hooks/theme-set.d/` |
+| **Yazi** in a superfile-style layout (sidebar, boxed file panel, Processes / Metadata / Clipboard panels), git status, colors that follow the theme | `config/yazi/`, `config/omarchy/themed/yazi.toml.tpl` |
 | Instant terminals (a pre-warmed kitty) | `local/bin/kitty-fast` |
 | Wallpaper + theme picker | `local/bin/wallpaper-theme-picker` |
 
@@ -36,7 +37,7 @@ cd omarchy-rice
 Options:
 
 - `--no-fish`: keep bash (or your current shell) inside kitty
-- `--no-deps`: don't install packages (kitty, cava, fish, starship, eza, zoxide, fzf, bat, socat, imagemagick, iw)
+- `--no-deps`: don't install packages (kitty, cava, fish, starship, eza, zoxide, fzf, bat, socat, imagemagick, iw, yazi)
 
 The installer:
 
@@ -54,6 +55,20 @@ Log out and back in once so the kitty daemon and the widgets start automatically
 | `Super + Alt + W` | Wallpaper & theme picker |
 | `Super + Shift + Ctrl + W` | Widgets: edit mode (drag with `Super + LMB`, resize with `Super + RMB`), press again to save |
 | `Super + Shift + Ctrl + H` | Widgets: hide / show |
+
+### Yazi
+
+Yazi keeps its own keys, with superfile-style arrows on top:
+
+| Keys | Action |
+|------|--------|
+| `↑` `↓` | Move (in the sidebar too, while it has focus) |
+| `←` | Parent folder |
+| `→` / `Enter` | Enter a folder, or open a file in its app. Text and code files stay put |
+| `e` | Open in your editor |
+| `g` `s` | Focus the sidebar (`Enter` jumps there, `Esc` goes back) |
+| `g` `p` | Pin / unpin the current folder |
+| `~` or `F1` | Every yazi key |
 
 ## Customizing
 

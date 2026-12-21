@@ -27,7 +27,7 @@ command -v omarchy >/dev/null || { echo "This rice needs Omarchy (https://omarch
 
 # ------------------------------------------------------------------ packages
 if (( WITH_DEPS )); then
-  pkgs=(kitty cava starship eza zoxide fzf bat socat imagemagick iw python)
+  pkgs=(kitty cava starship eza zoxide fzf bat socat imagemagick iw python yazi)
   (( WITH_FISH )) && pkgs+=(fish)
   say "Installing missing packages: ${pkgs[*]}"
   omarchy pkg add "${pkgs[@]}"
@@ -56,6 +56,15 @@ chmod +x "$HOME"/.config/omarchy/hooks/theme-set.d/* "$HOME"/.config/rice-widget
 
 # Cava reads its colors from the theme Omarchy renders from cava.theme.tpl.
 ln -sfn "$HOME/.local/state/omarchy/current/theme/cava.theme" "$HOME/.config/cava/themes/omarchy"
+
+# Yazi reads its colors from the theme Omarchy renders from yazi.toml.tpl.
+YAZI_THEME="$HOME/.config/yazi/theme.toml"
+if [[ -e $YAZI_THEME && ! -L $YAZI_THEME ]]; then
+  mkdir -p "$BACKUP/.config/yazi" && cp -a "$YAZI_THEME" "$BACKUP/.config/yazi/"
+fi
+ln -sfn "$HOME/.local/state/omarchy/current/theme/yazi.toml" "$YAZI_THEME"
+# Git status plugin for yazi (pinned in package.toml).
+command -v ya >/dev/null && ya pkg install >/dev/null 2>&1 || echo "warning: run 'ya pkg install' to fetch yazi's git plugin."
 
 if (( ! WITH_FISH )); then
   sed -i 's|^shell /usr/bin/fish|# shell /usr/bin/fish|' "$HOME/.config/kitty/kitty.conf"

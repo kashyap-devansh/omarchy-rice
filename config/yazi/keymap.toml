@@ -1,0 +1,23 @@
+# yazi's own keys, with spf-style arrows on top.
+# The arrows go through the spf-look plugin: → also opens files (like spf),
+# and they move in the sidebar while it has focus. Delete this file to get
+# plain yazi arrows back.
+
+[mgr]
+prepend_keymap = [
+	# Arrows, like spf
+	{ on = "<Up>",    run = "plugin spf-look up",     desc = "Up" },
+	{ on = "<Down>",  run = "plugin spf-look down",   desc = "Down" },
+	{ on = "<Left>",  run = "plugin spf-look left",   desc = "Parent directory" },
+	{ on = "<Right>", run = "plugin spf-look right",  desc = "Enter directory / open file" },
+	# Esc also leaves the sidebar; otherwise it's yazi's normal escape.
+	{ on = "<Enter>", run = "plugin spf-look enter",  desc = "Enter folder / open (not text files)" },
+	{ on = "<Esc>",   run = "plugin spf-look escape", desc = "Leave sidebar / cancel" },
+
+	# Open in the default editor (VS Code) only when asked.
+	{ on = "e", run = 'shell --orphan -- omarchy-launch-editor "$@"', desc = "Open in editor" },
+
+	# Sidebar (g = yazi's "go to" keys)
+	{ on = [ "g", "s" ], run = "plugin spf-look sidebar", desc = "Focus the sidebar" },
+	{ on = [ "g", "p" ], run = "plugin spf-look pin",     desc = "Pin / unpin this directory" },
+]

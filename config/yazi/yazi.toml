@@ -1,0 +1,22 @@
+[mgr]
+# Full mouse support: click to select/open, scroll, touchpad/touch swipes, hover, drag.
+mouse_events = ["click", "scroll", "touch", "move", "drag"]
+show_hidden = false
+sort_dir_first = true
+# superfile-like proportions: slim sidebar, wide file list, wide preview.
+ratio = [1, 3, 3]
+linemode = "size_mtime"
+show_symlink = true
+scrolloff = 5
+title_format = "yazi: {cwd}"
+
+# Git status for the git plugin.
+[[plugin.prepend_fetchers]]
+url   = "*"
+run   = "git"
+group = "git"
+
+[[plugin.prepend_fetchers]]
+url   = "*/"
+run   = "git"
+group = "git"
