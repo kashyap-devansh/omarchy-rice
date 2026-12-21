@@ -62,11 +62,11 @@ Yazi keeps its own keys, with superfile-style arrows on top:
 
 | Keys | Action |
 |------|--------|
-| `↑` `↓` | Move (in the sidebar too, while it has focus) |
+| `↑` `↓` / `j` `k` | Move (in the sidebar too, while it has focus) |
 | `←` | Parent folder |
 | `→` / `Enter` | Enter a folder, or open a file in its app. Text and code files stay put |
 | `e` | Open in your editor |
-| `g` `s` | Focus the sidebar (`Enter` jumps there, `Esc` goes back) |
+| `g` `s` | Focus the sidebar: `j` `k` or arrows move, `l` / `Enter` jumps there, `h` / `Esc` goes back |
 | `g` `p` | Pin / unpin the current folder |
 | `~` or `F1` | Every yazi key |
 

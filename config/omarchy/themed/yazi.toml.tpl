@@ -16,7 +16,7 @@ count_copied   = { fg = "{{ background }}", bg = "{{ green }}" }
 count_cut      = { fg = "{{ background }}", bg = "{{ red }}" }
 count_selected = { fg = "{{ background }}", bg = "{{ yellow }}" }
 border_symbol = "│"
-border_style  = { fg = "{{ gradient_start hyprland_active_border accent }}" }
+border_style  = { fg = "{{ foreground }}" }
 
 # spf look: no highlight bar or underline, the hovered file gets a chevron instead.
 [indicator]
@@ -30,43 +30,43 @@ active   = { fg = "{{ background }}", bg = "{{ magenta }}", bold = true }
 inactive = { fg = "{{ magenta }}", bg = "{{ lighter_background }}" }
 
 [mode]
-normal_main = { fg = "{{ background }}", bg = "{{ gradient_start hyprland_active_border accent }}", bold = true }
-normal_alt  = { fg = "{{ gradient_start hyprland_active_border accent }}", bg = "{{ lighter_background }}" }
+normal_main = { fg = "{{ background }}", bg = "{{ foreground }}", bold = true }
+normal_alt  = { fg = "{{ foreground }}", bg = "{{ lighter_background }}" }
 select_main = { fg = "{{ background }}", bg = "{{ green }}", bold = true }
 select_alt  = { fg = "{{ green }}", bg = "{{ lighter_background }}" }
 unset_main  = { fg = "{{ background }}", bg = "{{ red }}", bold = true }
 unset_alt   = { fg = "{{ red }}", bg = "{{ lighter_background }}" }
 
 [status]
-perm_type  = { fg = "{{ gradient_start hyprland_active_border accent }}" }
+perm_type  = { fg = "{{ foreground }}" }
 perm_read  = { fg = "{{ yellow }}" }
 perm_write = { fg = "{{ red }}" }
 perm_exec  = { fg = "{{ green }}" }
 perm_sep   = { fg = "{{ dark_foreground }}" }
 progress_label  = { fg = "{{ foreground }}", bold = true }
-progress_normal = { fg = "{{ gradient_start hyprland_active_border accent }}", bg = "{{ selection }}" }
+progress_normal = { fg = "{{ foreground }}", bg = "{{ selection }}" }
 progress_error  = { fg = "{{ red }}", bg = "{{ selection }}" }
 
 [input]
-border   = { fg = "{{ gradient_start hyprland_active_border accent }}" }
+border   = { fg = "{{ foreground }}" }
 title    = {}
 value    = {}
 selected = { reversed = true }
 
 [confirm]
-border = { fg = "{{ gradient_start hyprland_active_border accent }}" }
-title  = { fg = "{{ gradient_start hyprland_active_border accent }}" }
+border = { fg = "{{ foreground }}" }
+title  = { fg = "{{ foreground }}" }
 
 [pick]
-border   = { fg = "{{ gradient_start hyprland_active_border accent }}" }
+border   = { fg = "{{ foreground }}" }
 active   = { fg = "{{ magenta }}" }
 inactive = {}
 
 [cmp]
-border = { fg = "{{ gradient_start hyprland_active_border accent }}" }
+border = { fg = "{{ foreground }}" }
 
 [tasks]
-border  = { fg = "{{ gradient_start hyprland_active_border accent }}" }
+border  = { fg = "{{ foreground }}" }
 title   = {}
 hovered = { underline = true }
 

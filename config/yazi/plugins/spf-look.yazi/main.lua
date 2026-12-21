@@ -623,6 +623,20 @@ end
 function M:entry(job)
 	local action = job.args[1]
 
+	-- hjkl: the sidebar's keys while it has focus, plain yazi otherwise
+	-- (h leaves, j/k move, l only enters folders).
+	local VIM = { k = "up", j = "down", h = "left", l = "right" }
+	if VIM[action] then
+		if S.focused then
+			action = VIM[action]
+		elseif action == "l" then
+			ya.emit("enter", {})
+			return
+		else
+			action = VIM[action]
+		end
+	end
+
 	if action == "sidebar" then
 		S.focused = not S.focused
 		if S.focused and not selectable(S.cursor) then

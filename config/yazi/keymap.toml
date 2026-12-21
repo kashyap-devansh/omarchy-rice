@@ -10,6 +10,11 @@ prepend_keymap = [
 	{ on = "<Down>",  run = "plugin spf-look down",   desc = "Down" },
 	{ on = "<Left>",  run = "plugin spf-look left",   desc = "Parent directory" },
 	{ on = "<Right>", run = "plugin spf-look right",  desc = "Enter directory / open file" },
+	# hjkl: move in the sidebar while it has focus, yazi's usual keys otherwise
+	{ on = "k", run = "plugin spf-look k", desc = "Up" },
+	{ on = "j", run = "plugin spf-look j", desc = "Down" },
+	{ on = "h", run = "plugin spf-look h", desc = "Parent directory" },
+	{ on = "l", run = "plugin spf-look l", desc = "Enter directory" },
 	# Esc also leaves the sidebar; otherwise it's yazi's normal escape.
 	{ on = "<Enter>", run = "plugin spf-look enter",  desc = "Enter folder / open (not text files)" },
 	{ on = "<Esc>",   run = "plugin spf-look escape", desc = "Leave sidebar / cancel" },
