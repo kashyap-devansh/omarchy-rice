@@ -1,6 +1,9 @@
-# Catppuccin rice for Omarchy
+# omarchy-rice
 
-My Catppuccin Mocha setup for [Omarchy](https://omarchy.org) (Hyprland). It includes a floating "dynamic island" bar, frosted glass, desktop TUI widgets, a custom lock screen and a translucent kitty with fish.
+My [Omarchy](https://omarchy.org) (Hyprland) setup. It has a floating "dynamic island" bar, frosted glass, desktop TUI widgets, a custom lock screen and a translucent kitty with fish.
+
+![desktop](screenshots/desktop.png)
+![terminal](screenshots/terminal.png)
 
 > Built on **Omarchy** (Hyprland, Lua config). It won't work as-is on plain Arch/Hyprland, because the bar, lock screen and theme are Omarchy shell plugins.
 
@@ -8,8 +11,8 @@ My Catppuccin Mocha setup for [Omarchy](https://omarchy.org) (Hyprland). It incl
 
 | Part | Files |
 |------|-------|
-| **Theme**: stock Catppuccin plus a mauve → blue gradient border, and shell colors | `config/omarchy/themes/catppuccin/` |
-| **Wallpapers**, including an animated intro for the cherry-tree one | `config/omarchy/backgrounds/catppuccin/` |
+| **Theme**: colors with a mauve → blue gradient window border, plus shell colors | `config/omarchy/themes/` |
+| **Wallpapers**, including an animated intro for the cherry-tree one | `config/omarchy/backgrounds/` |
 | **Pill bar**: dynamic-island style bar | `config/omarchy/plugins/kashyap-devansh.pillbar/` |
 | **Workspaces, stats and AI-agent usage** bar widgets | `config/omarchy/plugins/kashyap-devansh.{workspaces,stats,agents}/` |
 | **Lock screen** with a music visualizer | `config/omarchy/plugins/kashyap-devansh.lock/`, `config/omarchy/lock/` |
@@ -24,8 +27,8 @@ My Catppuccin Mocha setup for [Omarchy](https://omarchy.org) (Hyprland). It incl
 ## Install
 
 ```bash
-git clone https://github.com/kashyap-devansh/omarchy-catppuccin-rice
-cd omarchy-catppuccin-rice
+git clone https://github.com/kashyap-devansh/omarchy-rice
+cd omarchy-rice
 ./install.sh
 ```
 
@@ -36,9 +39,9 @@ Options:
 
 The installer:
 
-1. Copies everything into `~/.config` and `~/.local/bin`. **Any file it replaces is backed up first** to `~/.config/catppuccin-rice-backup-<date>/`.
+1. Copies everything into `~/.config` and `~/.local/bin`. **Any file it replaces is backed up first** to `~/.config/rice-backup-<date>/`.
 2. Adds four `require("hypr.rice…")` lines to `~/.config/hypr/hyprland.lua`. Your own bindings, monitors and input files are left alone.
-3. Applies the Catppuccin theme and wallpaper, then reloads Hyprland and the shell.
+3. Applies the theme and wallpaper, then reloads Hyprland and the shell.
 
 Log out and back in once so the kitty daemon and the widgets start automatically.
 
@@ -62,5 +65,5 @@ Log out and back in once so the kitty daemon and the widgets start automatically
 
 ## Credits
 
-- [Omarchy](https://omarchy.org) by DHH and contributors, and the [Catppuccin](https://catppuccin.com) palette.
+- [Omarchy](https://omarchy.org) by DHH and contributors.
 - Wallpapers belong to their original artists. They're included here for convenience only.

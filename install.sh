@@ -1,16 +1,16 @@
 #!/bin/bash
-# Install the Catppuccin rice on top of an existing Omarchy setup.
+# Install this rice on top of an existing Omarchy setup.
 #
 #   ./install.sh            install everything (backs up anything it replaces)
 #   ./install.sh --no-fish  keep your current interactive shell in kitty
 #   ./install.sh --no-deps  skip installing packages
 #
-# Every file this script replaces is copied to ~/.config/catppuccin-rice-backup-<time>/ first.
+# Every file this script replaces is copied to ~/.config/rice-backup-<time>/ first.
 
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BACKUP="$HOME/.config/catppuccin-rice-backup-$(date +%Y%m%d-%H%M%S)"
+BACKUP="$HOME/.config/rice-backup-$(date +%Y%m%d-%H%M%S)"
 WITH_FISH=1 WITH_DEPS=1
 for arg in "$@"; do
   case $arg in
@@ -79,7 +79,7 @@ else
 fi
 
 # ------------------------------------------------------------------ apply
-say "Applying the Catppuccin theme"
+say "Applying the theme"
 omarchy theme set catppuccin || true
 omarchy theme bg set "$HOME/.config/omarchy/backgrounds/catppuccin/anime-e83jg8.jpg" 2>/dev/null || true
 
