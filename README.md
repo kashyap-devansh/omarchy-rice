@@ -51,7 +51,6 @@ Log out and back in once so the kitty daemon and the widgets start automatically
 |------|--------|
 | `Super + Return` | Terminal (instant kitty) |
 | `Super + Alt + W` | Wallpaper & theme picker |
-| `Super + I` / `Super + Shift + I` | Island overview / auto-expand toggle |
 | `Super + Shift + Ctrl + W` | Widgets: edit mode (drag with `Super + LMB`, resize with `Super + RMB`), press again to save |
 | `Super + Shift + Ctrl + H` | Widgets: hide / show |
 

@@ -34,6 +34,3 @@ o.rebind("SUPER + RETURN", "Terminal", HOME .. "/.local/bin/kitty-fast")
 -- Pick a wallpaper from any installed theme (applies that theme too).
 o.bind("SUPER + ALT + W", "Wallpaper & theme picker", HOME .. "/.local/bin/wallpaper-theme-picker")
 
--- Dynamic-island bar: overview and auto-expand toggle.
-o.bind("SUPER + I", "Toggle island overview", "omarchy-shell -q omarchy.bar toggleOverview")
-o.bind("SUPER + SHIFT + I", "Toggle island auto-expand", "omarchy-shell -q omarchy.bar toggleAutoExpand")
