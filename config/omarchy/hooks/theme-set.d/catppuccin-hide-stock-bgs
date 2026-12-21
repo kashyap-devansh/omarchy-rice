@@ -1,0 +1,6 @@
+#!/bin/bash
+# Remove the stock Catppuccin wallpapers (except the Omarchy logo one) from the
+# applied theme copy, so only ~/.config/omarchy/backgrounds/catppuccin/ + omarchy.webp cycle.
+[[ $1 == "catppuccin" ]] || exit 0
+BG="$HOME/.local/state/omarchy/current/theme/backgrounds"
+rm -f "$BG/1-totoro.webp" "$BG/2-waves.webp" "$BG/3-blue-eye.webp"

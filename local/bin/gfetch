@@ -1,0 +1,17 @@
+#!/bin/bash
+# Riced fastfetch with an animated GIF logo (kitty only). The GIF was removed; this now just runs fastfetch.
+# Put your GIF at ~/.config/fastfetch/rice/logo.gif — falls back to logo.png.
+GIF=~/.config/fastfetch/rice/logo.gif
+W=30 H=15 LEFT=2 TOP=1
+
+if [[ -f $GIF && ( $TERM == xterm-kitty || -n $KITTY_WINDOW_ID ) ]]; then
+  clear
+  # Animated GIF drawn by kitty at a fixed cell box; kitty keeps it animating.
+  kitten icat --stdin=no --place "${W}x${H}@${LEFT}x${TOP}" --scale-up "$GIF"
+  # Blank logo of the same size so the info lines up to the right of the GIF.
+  blank=$(for _ in $(seq $H); do printf '%*s\n' $W ''; done)
+  fastfetch --logo-type data-raw --logo "$blank" --logo-padding-top $TOP \
+    --logo-padding-left $LEFT --logo-padding-right 3 "$@"
+else
+  fastfetch "$@"
+fi

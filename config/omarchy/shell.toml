@@ -1,0 +1,7 @@
+[font]
+base-size = 12
+
+[bar]
+# A bit taller than the 26px default so the dynamic-island pill has visible
+# floating margin above/below it plus room for its drop shadow.
+size-horizontal = 46

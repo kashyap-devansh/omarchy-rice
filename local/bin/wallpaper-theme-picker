@@ -1,0 +1,67 @@
+#!/bin/bash
+
+# Pick a wallpaper from every installed Omarchy theme. Choosing one applies the
+# theme it belongs to, then sets that exact wallpaper.
+
+OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
+LINKS_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-theme-picker/links"
+SEP="__"
+
+mkdir -p "$LINKS_DIR"
+
+declare -A wanted=()
+
+add_dir() {
+  local theme="$1" dir="$2" image name
+
+  [[ -d $dir ]] || return
+
+  while IFS= read -r -d '' image; do
+    name="$theme$SEP${image##*/}"
+    wanted["$name"]=1
+    [[ $(readlink "$LINKS_DIR/$name") == "$image" ]] || ln -sfn "$image" "$LINKS_DIR/$name"
+  done < <(find -L "$dir" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.gif' -o -iname '*.bmp' -o -iname '*.webp' \) -print0 2>/dev/null)
+}
+
+# User themes override stock themes of the same name, so add them last.
+for theme_path in "$OMARCHY_PATH/themes"/* "$HOME/.config/omarchy/themes"/*; do
+  add_dir "${theme_path##*/}" "$theme_path/backgrounds"
+done
+
+for extra in "$HOME/.config/omarchy/backgrounds"/*; do
+  add_dir "${extra##*/}" "$extra"
+done
+
+# Drop links for wallpapers or themes that no longer exist. Only touching the
+# directory when the set changes keeps the image menu's row cache valid.
+for link in "$LINKS_DIR"/*; do
+  [[ -L $link ]] || continue
+  [[ -n ${wanted["${link##*/}"]} ]] || rm -f "$link"
+done
+
+[[ $1 == "--cache-only" ]] && exec omarchy-menu-images --cache-only "$LINKS_DIR"
+
+theme_name=$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null)
+current_background=$(readlink -f "$HOME/.local/state/omarchy/current/background" 2>/dev/null)
+
+selection=$(omarchy-menu-images --selected "$current_background" --show-labels --filterable "$LINKS_DIR")
+[[ -n $selection ]] || exit 0
+
+name=${selection##*/}
+theme=${name%%"$SEP"*}
+file=${name#*"$SEP"}
+image=$(readlink -f "$selection")
+
+[[ -f $image ]] || exit 1
+
+if [[ $theme != "$theme_name" ]]; then
+  # Skip theme-set's own wallpaper pick; the chosen one is set right after.
+  OMARCHY_THEME_SKIP_BACKGROUND=1 omarchy-theme-set "$theme" || exit 1
+fi
+
+# Prefer the copy inside the applied theme so the stock background switcher
+# (SUPER CTRL + SPACE) highlights it and cycles on from it.
+staged="$HOME/.local/state/omarchy/current/theme/backgrounds/$file"
+[[ $image == */backgrounds/"$file" && -f $staged ]] && image="$staged"
+
+omarchy-theme-bg-set "$image"

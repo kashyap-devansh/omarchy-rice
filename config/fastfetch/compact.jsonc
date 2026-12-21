@@ -1,0 +1,108 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/logo-half.txt",
+    "color": {
+      "1": "green"
+    },
+    "padding": {
+      "top": 2,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "disableLinewrap": true,
+    "separator": "  "
+  },
+  "modules": [
+    {
+      "type": "title",
+      "color": {
+        "user": "green",
+        "at": "90",
+        "host": "blue"
+      }
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[90m──────────────────────────────────"
+    },
+    {
+      "type": "host",
+      "key": " PC      ",
+      "keyColor": "green"
+    },
+    {
+      "type": "cpu",
+      "format": "{name}",
+      "key": " CPU     ",
+      "keyColor": "green"
+    },
+    {
+      "type": "gpu",
+      "detectionMethod": "pci",
+      "format": "{name}",
+      "key": " GPU     ",
+      "keyColor": "green"
+    },
+    {
+      "type": "display",
+      "format": "{width}x{height} @ {refresh-rate} Hz",
+      "key": "󱄄 Display ",
+      "keyColor": "green"
+    },
+    {
+      "type": "memory",
+      "key": " Memory  ",
+      "keyColor": "green"
+    },
+    {
+      "type": "disk",
+      "folders": "/",
+      "format": "{size-used} / {size-total} ({size-percentage})",
+      "key": "󰋊 Disk    ",
+      "keyColor": "green"
+    },
+    "break",
+    {
+      "type": "command",
+      "text": "v=$(echo /var/lib/pacman/local/omarchy-[0-9]*); v=${v##*/omarchy-}; c=stable; grep -q pkgs.omarchy.org/rc/ /etc/pacman.conf && c=rc; grep -q pkgs.omarchy.org/edge/ /etc/pacman.conf && c=edge; echo \"Omarchy $v ($c)\"",
+      "key": " OS      ",
+      "keyColor": "blue"
+    },
+    {
+      "type": "kernel",
+      "format": "{release}",
+      "key": " Kernel  ",
+      "keyColor": "blue"
+    },
+    {
+      "type": "wm",
+      "key": " WM      ",
+      "keyColor": "blue"
+    },
+    {
+      "type": "terminal",
+      "key": " Terminal",
+      "keyColor": "blue"
+    },
+    {
+      "type": "packages",
+      "key": "󰏖 Packages",
+      "keyColor": "blue"
+    },
+    {
+      "type": "command",
+      "text": "theme=$(<~/.local/state/omarchy/current/theme.name); theme=${theme^}; echo -e \"$theme \\e[38m●\\e[37m●\\e[36m●\\e[35m●\\e[34m●\\e[33m●\\e[32m●\\e[31m●\"",
+      "key": "󰸌 Theme   ",
+      "keyColor": "blue"
+    },
+    {
+      "type": "uptime",
+      "key": "󱫐 Uptime  ",
+      "keyColor": "magenta"
+    }
+  ]
+}

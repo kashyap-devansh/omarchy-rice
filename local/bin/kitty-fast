@@ -1,0 +1,47 @@
+#!/bin/bash
+# Open a kitty window from the always-running hidden kitty instance (~10 ms
+# instead of ~550 ms for a cold kitty start). Keeps Omarchy's behaviour of
+# opening in the focused terminal's directory.
+#
+#   kitty-fast                 new terminal
+#   kitty-fast --daemon        start the hidden instance (run at login)
+#   kitty-fast [kitty opts] -- cmd args   e.g. kitty-fast --class yazi -- yazi
+#
+# Undo: remove the kitty-fast lines from ~/.config/hypr/bindings.lua and autostart.lua.
+
+GROUP=main
+
+if [[ $1 == --daemon ]]; then
+  # A real (not --start-as=hidden) window: hidden instances stop drawing new
+  # windows after a config reload, which every theme change triggers. This
+  # window lives on the invisible special:kittyd workspace (rule in rice.lua).
+  exec kitty -1 --instance-group "$GROUP" --class kitty-daemon sh -c 'exec sleep infinity'
+fi
+
+dir=$HOME
+hypr_sock=$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket.sock
+active=$(printf 'activewindow' | socat - "UNIX-CONNECT:$hypr_sock" 2>/dev/null)
+
+if [[ $active == *$'\tclass: kitty\n'* ]]; then
+  pid=$(sed -n 's/^\tpid: //p' <<<"$active")
+  kitty_sock=$XDG_RUNTIME_DIR/omarchy-kitty-$pid
+  # Focused kitty: ask it to open the new window in the focused window's cwd.
+  if [[ $# -eq 0 && -S $kitty_sock ]] &&
+     kitten @ --to "unix:$kitty_sock" launch --type=os-window --os-window-class kitty --cwd=current >/dev/null 2>&1; then
+    exit 0
+  fi
+  dir=$(omarchy-cmd-terminal-cwd "$pid")
+fi
+
+# Split "[kitty opts] -- cmd" into kitty options and the command.
+opts=() cmd=()
+if [[ " $* " == *" -- "* ]]; then
+  while [[ $# -gt 0 && $1 != -- ]]; do opts+=("$1"); shift; done
+  shift; cmd=("$@")
+else
+  cmd=("$@")
+fi
+
+# Always name the window "kitty" (an explicit --class in opts overrides it);
+# otherwise it inherits the daemon window's class and gets hidden with it.
+exec kitty -1 --instance-group "$GROUP" --class kitty --directory "$dir" "${opts[@]}" "${cmd[@]}"

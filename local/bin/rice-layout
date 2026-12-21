@@ -1,0 +1,12 @@
+#!/bin/bash
+# rice-layout <name>   apply a saved widget layout (ls ~/.config/rice-widgets/layouts)
+set -e; D=~/.config/rice-widgets/layouts
+[ -z "$1" ] && { ls $D | sed 's/\.json$//'; exit; }
+f=$(ls $D/$1*.json 2>/dev/null | head -1); [ -f "$f" ] || { echo "no layout $1"; exit 1; }
+python3 - "$f" <<'PY'
+import json, os, sys
+p=os.path.expanduser('~/.config/rice-widgets/widgets.json'); c=json.load(open(p))
+for k,v in json.load(open(sys.argv[1])).items(): c['widgets'][k].update(v)
+json.dump(c,open(p,'w'),indent=2)
+PY
+rice-widgets start >/dev/null

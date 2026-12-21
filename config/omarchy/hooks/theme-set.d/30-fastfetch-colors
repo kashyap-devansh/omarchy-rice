@@ -1,0 +1,3 @@
+#!/bin/bash
+# Recolor fastfetch from the new theme (templates in ~/.config/fastfetch/templates).
+~/.local/bin/rice-fastfetch-colors

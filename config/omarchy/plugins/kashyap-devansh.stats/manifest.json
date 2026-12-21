@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "kashyap-devansh.stats",
+  "name": "My Stats",
+  "version": "1.0.0",
+  "author": "kashyap-devansh",
+  "description": "CPU, RAM and CPU temperature with colored icons (riced).",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Stats.qml" },
+  "barWidget": {
+    "displayName": "My Stats",
+    "description": "CPU, RAM and temperature",
+    "category": "System",
+    "allowMultiple": false
+  }
+}

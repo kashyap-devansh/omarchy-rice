@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Fill ~/.config/fastfetch/templates/* with the current Omarchy theme colors."""
+import os, re
+H = os.path.expanduser
+theme = H("~/.local/state/omarchy/current/theme")
+c = dict(re.findall(r'^(\w+)\s*=\s*"([^"]*)"', open(theme + "/colors.toml").read(), re.M))
+rgb = lambda h: tuple(int(h.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+sgr = lambda t: "38;2;%d;%d;%d" % t
+pink, blue = rgb(c.get("magenta", c["accent"])), rgb(c.get("blue", c["accent"]))
+# "mauve": the theme's window-border color if it has one, else a pink/blue mix
+m = re.search(r"rgba?\(([0-9a-fA-F]{6})", c.get("hyprland_active_border", ""))
+mauve = rgb(m.group(1)) if m else tuple((a + b) // 2 for a, b in zip(pink, blue))
+try:
+    name = open(H("~/.local/state/omarchy/current/theme.name")).read().strip()
+except OSError:
+    name = "omarchy"
+vals = {"pink": sgr(pink), "mauve": sgr(mauve), "blue": sgr(blue),
+        "dim": sgr(rgb(c.get("dark_foreground", c["foreground"]))),
+        "line": sgr(rgb(c.get("muted", c.get("dark_foreground", c["foreground"])))),
+        "theme": name + " (riced)"}
+tdir, out = H("~/.config/fastfetch/templates"), H("~/.config/fastfetch")
+for f, dst in [("config.jsonc", out + "/config.jsonc"), ("compact.jsonc", out + "/rice/compact.jsonc"),
+               ("mini.jsonc", out + "/rice/mini.jsonc")]:
+    s = open(f"{tdir}/{f}").read()
+    s = re.sub(r"\{\{(\w+)\}\}", lambda x: vals[x.group(1)], s)
+    open(dst, "w").write(s)

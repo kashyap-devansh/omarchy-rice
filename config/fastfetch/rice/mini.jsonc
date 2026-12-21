@@ -1,0 +1,14 @@
+// Riced fastfetch for small windows (~26+ columns, 7+ lines).
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": { "type": "none" },
+  "display": { "separator": " ", "disableLinewrap": true },
+  "modules": [
+    { "type": "title", "format": "{#1;38;2;245;194;231}{user-name}{#38;2;108;112;134}@{#1;38;2;203;166;247}{host-name}" },
+    { "type": "os",     "key": " 󰣇", "keyColor": "38;2;245;194;231", "format": "{name}" },
+    { "type": "wm",     "key": " ", "keyColor": "38;2;203;166;247", "format": "{pretty-name}" },
+    { "type": "memory", "key": " ", "keyColor": "38;2;137;180;250", "format": "{used} / {total}" },
+    { "type": "uptime", "key": " 󰅐", "keyColor": "38;2;137;180;250", "format": "{?days}{days}d {?}{hours}h {minutes}m" },
+    { "type": "colors", "symbol": "circle", "paddingLeft": 1 }
+  ]
+}
