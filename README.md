@@ -4,6 +4,7 @@ My [Omarchy](https://omarchy.org) (Hyprland) setup. It has a floating "dynamic i
 
 ![desktop](screenshots/desktop.png)
 ![terminal](screenshots/terminal.png)
+![tiled](screenshots/tiled.png)
 
 > Built on **Omarchy** (Hyprland, Lua config). It won't work as-is on plain Arch/Hyprland, because the bar, lock screen and theme are Omarchy shell plugins.
 
