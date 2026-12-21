@@ -68,6 +68,7 @@ Yazi keeps its own keys, with superfile-style arrows on top:
 | `e` | Open in your editor |
 | `g` `s` | Focus the sidebar: `j` `k` or arrows move, `l` / `Enter` jumps there, `h` / `Esc` goes back |
 | `g` `p` | Pin / unpin the current folder |
+| `Esc` | Cancel a selection / search / filter; quit when there's nothing to cancel |
 | `~` or `F1` | Every yazi key |
 
 ## Customizing

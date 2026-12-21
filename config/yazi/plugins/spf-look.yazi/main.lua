@@ -39,6 +39,13 @@ local function basename(url)
 end
 
 local function accent() return th.mgr.border_style end
+-- Colors from the theme's [spf] section (see ~/.config/omarchy/themed/yazi.toml.tpl).
+local function spf(name)
+	local t = th.spf
+	return (t and t[name]) or ui.Style():fg("reset")
+end
+local function text() return spf("text") end
+local function grey() return spf("grey") end
 local function dim() return th.status.perm_sep end
 local function fg_of(style) return ui.Style():fg(style:fg() or "reset") end
 
@@ -85,8 +92,8 @@ local function box(area, opts)
 	local style = opts.style or accent()
 	local out = { ui.Border(ui.Edge.ALL):area(area):type(ui.Border.ROUNDED):style(style) }
 	if opts.title and area.w > 8 then
-		local text = ui.truncate(opts.title, { max = area.w - 8 })
-		out[#out + 1] = tag({ ui.Span(" " .. text .. " "):style(opts.title_style or ui.Style():fg("reset")) }, style)
+		local label = ui.truncate(opts.title, { max = area.w - 8 })
+		out[#out + 1] = tag({ ui.Span(" " .. label .. " "):style(opts.title_style or text()) }, style)
 			:area(ui.Rect { x = area.x + 2, y = area.y, w = area.w - 4, h = 1 })
 	end
 	if opts.footer and #opts.footer > 0 then
@@ -160,32 +167,32 @@ end
 
 local function build_items()
 	local items = {}
-	local function place(name, path, icon)
+	local function place(name, path, icon, color)
 		if is_dir(path) then
-			items[#items + 1] = { name = name, path = path, icon = icon }
+			items[#items + 1] = { name = name, path = path, icon = icon, color = color }
 		end
 	end
-	place("Home", HOME, "\u{f015}")
-	place("Desktop", HOME .. "/Desktop", "\u{f108}")
-	place("Downloads", HOME .. "/Downloads", "\u{f019}")
-	place("Documents", HOME .. "/Documents", "\u{f15c}")
-	place("Pictures", HOME .. "/Pictures", "\u{f03e}")
-	place("Videos", HOME .. "/Videos", "\u{f03d}")
-	place("Music", HOME .. "/Music", "\u{f001}")
-	place("Templates", HOME .. "/Templates", "\u{f0c6}")
-	place("PublicShare", HOME .. "/Public", "\u{f0ac}")
-	place("Trash", HOME .. "/.local/share/Trash/files", "\u{f1f8}")
+	place("Home", HOME, "\u{f015}", "orange")
+	place("Desktop", HOME .. "/Desktop", "\u{f108}", "blue")
+	place("Downloads", HOME .. "/Downloads", "\u{f019}", "green")
+	place("Documents", HOME .. "/Documents", "\u{f15c}", "blue")
+	place("Pictures", HOME .. "/Pictures", "\u{f03e}", "magenta")
+	place("Videos", HOME .. "/Videos", "\u{f03d}", "red")
+	place("Music", HOME .. "/Music", "\u{f001}", "cyan")
+	place("Templates", HOME .. "/Templates", "\u{f0c6}", "yellow")
+	place("PublicShare", HOME .. "/Public", "\u{f0ac}", "cyan")
+	place("Trash", HOME .. "/.local/share/Trash/files", "\u{f1f8}", "red")
 
 	items[#items + 1] = { gap = true }
-	items[#items + 1] = { header = "Pinned", icon = "\u{f08d}" }
+	items[#items + 1] = { header = "Pinned", icon = "\u{f08d}", color = "red" }
 	for _, p in ipairs(read_pins()) do
-		items[#items + 1] = { name = basename(p), path = p, icon = "\u{f07b}", pinned = true }
+		items[#items + 1] = { name = basename(p), path = p, icon = "\u{f07b}", color = "folder", pinned = true }
 	end
 
 	items[#items + 1] = { gap = true }
-	items[#items + 1] = { header = "Disks", icon = "\u{f0a0}" }
+	items[#items + 1] = { header = "Disks", icon = "\u{f0a0}", color = "cyan" }
 	for _, d in ipairs(read_disks()) do
-		items[#items + 1] = { name = d, path = d, icon = "" }
+		items[#items + 1] = { name = d, path = d, icon = "\u{f0a0}", color = "grey" }
 	end
 	return items
 end
@@ -252,7 +259,7 @@ function SpfSidebar:redraw()
 	end
 
 	out[#out + 1] = ui.Line({
-		ui.Span("\u{f07b} "):style(accent()),
+		ui.Span("\u{f07b} "):style(spf("folder")),
 		ui.Span("yazi"):style(fg_of(accent())):bold(),
 	}):area(a { h = 1 })
 
@@ -265,19 +272,20 @@ function SpfSidebar:redraw()
 			local head = " " .. it.icon .. " " .. it.header .. " "
 			local rule = string.rep("─", math.max(0, a.w - ui.Line(head):width() - 1))
 			lines[#lines + 1] = ui.Line {
-				ui.Span(head):style(fg_of(accent())):bold(),
+				ui.Span(" " .. it.icon .. " "):style(spf(it.color)),
+				ui.Span(it.header .. " "):style(fg_of(accent())):bold(),
 				ui.Span(rule):style(dim()),
 			}
 		else
 			local here = it.path == cwd
 			local cur = S.focused and i == S.cursor
-			local name_style = ui.Style()
+			local name_style = text()
 			if here then
 				name_style = fg_of(accent()):bold()
 			end
 			lines[#lines + 1] = ui.Line {
 				ui.Span(cur and "\u{f054}" or " "):style(accent()),
-				ui.Span(" " .. (it.icon ~= "" and (it.icon .. " ") or "")):style(here and fg_of(accent()) or ui.Style()),
+				ui.Span(" " .. (it.icon ~= "" and (it.icon .. " ") or "")):style(spf(it.color or "text")),
 				ui.Span(ui.truncate(it.name, { max = math.max(1, a.w - 5) })):style(name_style),
 			}
 		end
@@ -298,8 +306,8 @@ function SpfPanels:click() end
 function SpfPanels:scroll() end
 function SpfPanels:touch() end
 
-local function empty_line(text)
-	return ui.Line { ui.Span("\u{f057} "):fg(th.mgr.count_cut:bg()), ui.Span(text) }
+local function empty_line(msg)
+	return ui.Line { ui.Span("\u{f057} "):fg(th.mgr.count_cut:bg()), ui.Span(msg):style(grey()) }
 end
 
 local function readable(size)
@@ -307,7 +315,7 @@ local function readable(size)
 end
 
 function SpfPanels:processes(area)
-	local out = box(area, { title = "Processes", style = dim() })
+	local out = box(area, { title = "Processes", style = dim(), title_style = grey() })
 	local a = inner(area, 0)
 	if a.w == 0 then
 		return out
@@ -324,7 +332,7 @@ function SpfPanels:processes(area)
 		end
 		lines[#lines + 1] = ui.Line {
 			ui.Span("\u{f110} "):style(fg_of(accent())),
-			ui.Span(ui.truncate(snap.title, { max = math.max(1, a.w - 3) })),
+			ui.Span(ui.truncate(snap.title, { max = math.max(1, a.w - 3) })):style(grey()),
 		}
 	end
 	out[#out + 1] = ui.Text(lines):area(a { h = math.max(0, a.h - 1) })
@@ -338,7 +346,7 @@ function SpfPanels:processes(area)
 end
 
 function SpfPanels:metadata(area)
-	local out = box(area, { title = "Metadata", style = dim() })
+	local out = box(area, { title = "Metadata", style = dim(), title_style = grey() })
 	local a = inner(area, 0)
 	local h = cx.active.current.hovered
 	if a.w == 0 then
@@ -372,8 +380,8 @@ function SpfPanels:metadata(area)
 			break
 		end
 		lines[#lines + 1] = ui.Line {
-			ui.Span(string.format("%-" .. label_w .. "s", r[1])),
-			ui.Span(ui.truncate(tostring(r[2]), { max = math.max(1, a.w - label_w) })),
+			ui.Span(string.format("%-" .. label_w .. "s", r[1])):style(grey()),
+			ui.Span(ui.truncate(tostring(r[2]), { max = math.max(1, a.w - label_w) })):style(grey()),
 		}
 	end
 	out[#out + 1] = ui.Text(lines):area(a)
@@ -386,6 +394,7 @@ function SpfPanels:clipboard(area)
 	local out = box(area, {
 		title = n > 0 and string.format("Clipboard · %d %s", n, yanked.is_cut and "cut" or "copied") or "Clipboard",
 		style = dim(),
+		title_style = grey(),
 	})
 	local a = inner(area, 0)
 	if a.w == 0 then
@@ -406,7 +415,7 @@ function SpfPanels:clipboard(area)
 		end
 		lines[#lines + 1] = ui.Line {
 			ui.Span(icon .. " "):fg(color),
-			ui.Span(ui.truncate(basename(item.url or item), { max = math.max(1, a.w - 3) })),
+			ui.Span(ui.truncate(basename(item.url or item), { max = math.max(1, a.w - 3) })):style(grey()),
 		}
 	end
 	out[#out + 1] = ui.Text(lines):area(a)
@@ -545,7 +554,7 @@ function M:setup()
 			local text, active = search_text(tab)
 			base[#base + 1] = ui.Line({
 				ui.Span("\u{f002} "):fg(th.mgr.count_copied:bg()),
-				ui.Span(ui.truncate(text, { max = math.max(1, tr.w - 2) })),
+				ui.Span(ui.truncate(text, { max = math.max(1, tr.w - 2) })):style(active and spf("text") or grey()),
 			}):area(self._search_row)
 		end
 
@@ -561,6 +570,15 @@ function M:setup()
 			return ui.Span("\u{f054} "):style(fg_of(accent()))
 		end
 		return "  "
+	end
+
+	-- Icons keep their color on the hovered row as well.
+	function Entity:icon()
+		local icon = th.icon:match(self._file, { hovered = self._file.is_hovered })
+		if not icon then
+			return ""
+		end
+		return ui.Line(icon.text .. " "):style(icon.style)
 	end
 
 	-- spf shows no size or date column.
@@ -698,7 +716,20 @@ function M:entry(job)
 	elseif action == "enter" then
 		smart_enter()
 	elseif action == "escape" then
-		ya.emit("escape", {})
+		-- Cancel first (visual mode, selection, find, filter, search);
+		-- with nothing left to cancel, Esc quits like spf.
+		local tab = cx.active
+		local folder = tab.current
+		local busy = tab.mode.is_select or tab.mode.is_unset
+			or #tab.selected > 0
+			or tab.finder ~= nil
+			or folder.files.filter ~= nil
+			or (folder.cwd.spec and folder.cwd.spec.is_search)
+		if busy then
+			ya.emit("escape", {})
+		else
+			ya.emit("quit", {})
+		end
 	end
 end
 

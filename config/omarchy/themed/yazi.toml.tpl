@@ -4,7 +4,7 @@
 
 [mgr]
 cwd = { fg = "{{ magenta }}", bold = true }
-hovered         = { fg = "{{ foreground }}" }
+hovered         = { fg = "{{ mix foreground background 15% }}" }
 preview_hovered = {}
 find_keyword  = { fg = "{{ yellow }}", italic = true }
 find_position = { fg = "{{ magenta }}", bg = "reset", italic = true }
@@ -16,7 +16,7 @@ count_copied   = { fg = "{{ background }}", bg = "{{ green }}" }
 count_cut      = { fg = "{{ background }}", bg = "{{ red }}" }
 count_selected = { fg = "{{ background }}", bg = "{{ yellow }}" }
 border_symbol = "│"
-border_style  = { fg = "{{ foreground }}" }
+border_style  = { fg = "{{ mix foreground background 15% }}" }
 
 # spf look: no highlight bar or underline, the hovered file gets a chevron instead.
 [indicator]
@@ -30,43 +30,43 @@ active   = { fg = "{{ background }}", bg = "{{ magenta }}", bold = true }
 inactive = { fg = "{{ magenta }}", bg = "{{ lighter_background }}" }
 
 [mode]
-normal_main = { fg = "{{ background }}", bg = "{{ foreground }}", bold = true }
-normal_alt  = { fg = "{{ foreground }}", bg = "{{ lighter_background }}" }
+normal_main = { fg = "{{ background }}", bg = "{{ mix foreground background 15% }}", bold = true }
+normal_alt  = { fg = "{{ mix foreground background 15% }}", bg = "{{ lighter_background }}" }
 select_main = { fg = "{{ background }}", bg = "{{ green }}", bold = true }
 select_alt  = { fg = "{{ green }}", bg = "{{ lighter_background }}" }
 unset_main  = { fg = "{{ background }}", bg = "{{ red }}", bold = true }
 unset_alt   = { fg = "{{ red }}", bg = "{{ lighter_background }}" }
 
 [status]
-perm_type  = { fg = "{{ foreground }}" }
+perm_type  = { fg = "{{ mix foreground background 15% }}" }
 perm_read  = { fg = "{{ yellow }}" }
 perm_write = { fg = "{{ red }}" }
 perm_exec  = { fg = "{{ green }}" }
 perm_sep   = { fg = "{{ dark_foreground }}" }
-progress_label  = { fg = "{{ foreground }}", bold = true }
-progress_normal = { fg = "{{ foreground }}", bg = "{{ selection }}" }
+progress_label  = { fg = "{{ mix foreground background 15% }}", bold = true }
+progress_normal = { fg = "{{ mix foreground background 15% }}", bg = "{{ selection }}" }
 progress_error  = { fg = "{{ red }}", bg = "{{ selection }}" }
 
 [input]
-border   = { fg = "{{ foreground }}" }
+border   = { fg = "{{ mix foreground background 15% }}" }
 title    = {}
 value    = {}
 selected = { reversed = true }
 
 [confirm]
-border = { fg = "{{ foreground }}" }
-title  = { fg = "{{ foreground }}" }
+border = { fg = "{{ mix foreground background 15% }}" }
+title  = { fg = "{{ mix foreground background 15% }}" }
 
 [pick]
-border   = { fg = "{{ foreground }}" }
+border   = { fg = "{{ mix foreground background 15% }}" }
 active   = { fg = "{{ magenta }}" }
 inactive = {}
 
 [cmp]
-border = { fg = "{{ foreground }}" }
+border = { fg = "{{ mix foreground background 15% }}" }
 
 [tasks]
-border  = { fg = "{{ foreground }}" }
+border  = { fg = "{{ mix foreground background 15% }}" }
 title   = {}
 hovered = { underline = true }
 
@@ -82,7 +82,7 @@ separator_style = { fg = "{{ muted }}" }
 on      = { fg = "{{ cyan }}" }
 run     = { fg = "{{ magenta }}" }
 hovered = { reversed = true, bold = true }
-footer  = { fg = "{{ lighter_background }}", bg = "{{ foreground }}" }
+footer  = { fg = "{{ lighter_background }}", bg = "{{ mix foreground background 15% }}" }
 
 # Git status signs (git plugin).
 [git]
@@ -102,12 +102,25 @@ rules = [
 	{ mime = "application/{pdf,doc,rtf}", fg = "{{ green }}" },
 	{ url = "*", is = "orphan", fg = "{{ red }}" },
 	{ url = "*", is = "exec", fg = "{{ green }}" },
-	{ url = "*/", fg = "{{ foreground }}" },
-	{ url = "*", fg = "{{ foreground }}" },
+	{ url = "*/", fg = "{{ mix foreground background 15% }}" },
+	{ url = "*", fg = "{{ mix foreground background 15% }}" },
 ]
 
-# Plain folder icons in the theme's folder color (named folders keep their own icons).
+# Plain folder icons in lavender (half the theme's blue, half its pink) (named folders keep their own icons).
 [icon]
 prepend_conds = [
-	{ if = "dir", text = "", fg = "{{ foreground }}" },
+	{ if = "dir", text = "", fg = "{{ mix blue magenta 50% }}" },
 ]
+
+# Colors for the spf-look plugin (sidebar icons, panel text).
+[spf]
+text    = { fg = "{{ mix foreground background 15% }}" }
+grey    = { fg = "{{ mix foreground background 45% }}" }
+red     = { fg = "{{ red }}" }
+green   = { fg = "{{ green }}" }
+yellow  = { fg = "{{ yellow }}" }
+blue    = { fg = "{{ blue }}" }
+magenta = { fg = "{{ magenta }}" }
+cyan    = { fg = "{{ cyan }}" }
+orange  = { fg = "{{ orange }}" }
+folder  = { fg = "{{ mix blue magenta 50% }}" }

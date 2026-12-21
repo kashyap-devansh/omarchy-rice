@@ -15,9 +15,9 @@ prepend_keymap = [
 	{ on = "j", run = "plugin spf-look j", desc = "Down" },
 	{ on = "h", run = "plugin spf-look h", desc = "Parent directory" },
 	{ on = "l", run = "plugin spf-look l", desc = "Enter directory" },
-	# Esc also leaves the sidebar; otherwise it's yazi's normal escape.
+	# Esc leaves the sidebar, cancels, and quits when nothing is left to cancel.
 	{ on = "<Enter>", run = "plugin spf-look enter",  desc = "Enter folder / open (not text files)" },
-	{ on = "<Esc>",   run = "plugin spf-look escape", desc = "Leave sidebar / cancel" },
+	{ on = "<Esc>",   run = "plugin spf-look escape", desc = "Leave sidebar / cancel / quit" },
 
 	# Open in the default editor (VS Code) only when asked.
 	{ on = "e", run = 'shell --orphan -- omarchy-launch-editor "$@"', desc = "Open in editor" },
